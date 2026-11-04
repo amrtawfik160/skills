@@ -1,0 +1,15 @@
+# Built, fetched or voiced files: none of these are committed (media licences, voice audio, renders).
+examples/*/assets/
+examples/*/media/*
+!examples/*/media/USED.tsv
+examples/*/vo/
+examples/*/vo_*/
+examples/*/build/
+examples/*/renders/
+examples/*/tmp/
+examples/*/scenes.js
+examples/*/cuts.json
+examples/*/src/05_cuts.js
+__pycache__/
+*.pyc
+.env

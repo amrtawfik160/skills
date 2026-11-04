@@ -1,0 +1,23 @@
+shot	time_s	pixabay_id	page	real_or_ai	source_size	creator	what is on screen
+cover	0.00-1.58	144452	https://pixabay.com/videos/id-144452/	real (isAiGenerated=false)	4096x2160	Rich123454	the cover: the cash-counting man, dark and blurred, behind the meter and the hook
+c2022	1.58-3.00	144452	https://pixabay.com/videos/id-144452/	real (isAiGenerated=false)	4096x2160	Rich123454	a man proudly counting cash in front of a wall of notes; '100,000 EGP', '2022' stamp
+without	4.82-7.07	144452	https://pixabay.com/videos/id-144452/	real (isAiGenerated=false)	4096x2160	Rich123454	the same man, proud; freeze frame and punch-in on his face on 'single' (record scratch)
+stack	9.83-10.25	50622	https://pixabay.com/videos/id-50622/	real (isAiGenerated=false)	1920x1080	Hassas_Arts	hands counting a thick stack of dollar notes ('Just a lot')
+coin	10.25-11.25	12564	https://pixabay.com/videos/id-12564/	real (isAiGenerated=false)	1920x1080	ARTXROOM	one lonely coin spinning, slowed ('less money')
+nile	11.25-12.10	223546	https://pixabay.com/videos/id-223546/	real (isAiGenerated=false)	1080x1920	Peggy_Marco	Cairo (Pixabay tags: cairo, nile, egypt): time-lapse of the sun setting over the Nile ('Here's what happened')
+rate1	12.10-15.90	153460	https://pixabay.com/videos/id-153460/	real (isAiGenerated=false)	1920x1080	34168960	dark, soft close-up of a dollar note behind the 1 USD = 15.70 EGP card
+past	21.80-22.77	209854	https://pixabay.com/videos/id-209854/	real (isAiGenerated=false)	3840x2160	conte_public	a man reads a number and his jaw drops; punch-in on 'fifty'
+today	22.77-25.50	50622	https://pixabay.com/videos/id-50622/	real (isAiGenerated=false)	1920x1080	Hassas_Arts	dark, soft hands counting notes behind the 1 USD = 55.37 EGP card
+react	28.22-30.30	44637	https://pixabay.com/videos/id-44637/	real (isAiGenerated=false)	3840x2160	Engin_Akyurt	a woman covers her face as the meter falls to $1,806
+prices	30.30-31.55	151	https://pixabay.com/videos/id-151/	real (isAiGenerated=false)	1920x1080	Coverr-Free-Footage	a vegetable market stall ('prices rose too')
+sept	31.55-33.08	147	https://pixabay.com/videos/id-147/	real (isAiGenerated=false)	1920x1080	Coverr-Free-Footage	a pile of tomatoes at a market stall ('September 2023')
+infl	33.08-34.10	272633	https://pixabay.com/videos/id-272633/	real (isAiGenerated=false)	1080x1920	DespiertaYa	a man holds his head over a past-due bill ('inflation')
+piggy	35.28-36.53	138317	https://pixabay.com/videos/id-138317/	real (isAiGenerated=false)	1920x1080	NickyPe	a hammer smashes a piggy bank on 'shrank'
+twice	36.53-39.48	107	https://pixabay.com/videos/id-107/	real (isAiGenerated=false)	1920x1080	Coverr-Free-Footage	bottom half of the split screen: a busy market ('vs PRICES')
+habit	40.62-41.58	12040	https://pixabay.com/videos/id-12040/	real (isAiGenerated=false)	1920x1080	chayka1270	pages of a notebook, dark, behind 'ONE HABIT'
+counting	41.58-43.90	172894	https://pixabay.com/videos/id-172894/	real (isAiGenerated=false)	1920x1080	rashed7671	hands counting dollar notes ('Stop counting your money')
+month	43.90-44.72	4952	https://pixabay.com/videos/id-4952/	real (isAiGenerated=false)	1920x1080	klimkin	a hand writing in a notebook ('Once a month')
+table	44.72-50.72	4952	https://pixabay.com/videos/id-4952/	real (isAiGenerated=false)	1920x1080	klimkin	the same notebook clip, dark and blurred, behind the EGP/USD table
+safi	50.72-54.95	-	https://safimoney.com	the product's own site (captured by tools/capture_safi.mjs)	-	-	the site's 'Many currencies, one total' card, USD then EGP (footnote cropped, account tiles blurred), and the app icon
+send	55.80-57.03	142641	https://pixabay.com/videos/id-142641/	real (isAiGenerated=false)	3840x2160	u_etjkkdz15b	hands on a phone, dark, behind 'SEND IT TO'
+friend	57.03-58.88	144452	https://pixabay.com/videos/id-144452/	real (isAiGenerated=false)	4096x2160	Rich123454	the cash-counting man again: 'THIS FRIEND'
