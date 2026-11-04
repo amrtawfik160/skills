@@ -7,7 +7,7 @@ description: Make a vertical 9:16 reel in the fast-cut style - real full-screen 
 
 A 1080×1920, 60 fps reel that tells one useful idea fast and a little funny: real video of real people under big words, a hard cut on almost every phrase, and jokes that come from timing. Everything it needs is in this folder: `pipeline/` handles voice, timing, captions, the video plate, music, build and checks; this file is the order of work.
 
-[`examples/egp/`](examples/egp/) is the reference build, the Egyptian pound reel (60.8 s, 4 Nov 2026), approved as delivered. [`reference/look.png`](reference/look.png) shows 12 frames of it.
+[`examples/egp/`](examples/egp/) is the reference build, the Egyptian pound reel (60.8 s, 4 Nov 2026), approved as delivered. [`reference/look.png`](reference/look.png) shows 12 frames of it. Copy everything except its end card: the dim grey "FOR MORE" over a small button was its weakest screen, so build the end card as big and bright as the rest ([`reference/look.md`](reference/look.md), The end).
 
 Read each reference before the step that needs it:
 - [`reference/script.md`](reference/script.md) before step 1: the idea, hooks, the shape, claims, and how to show a product without selling it.
