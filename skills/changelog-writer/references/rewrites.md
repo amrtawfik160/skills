@@ -26,13 +26,13 @@ A setting is a new thing people can do, so it goes under New, led by where to fi
 
 ```text
 feat(sidebar): show note count per folder
-fix(sidebar): long folder names overflow
+feat(sidebar): drag to reorder folders
 style(sidebar): tighter spacing
 ```
 
-**Improved:** Each folder in the sidebar shows how many notes it holds, and a long folder name ends with an ellipsis instead of running past the edge.
+**Improved:** Each folder in the sidebar shows how many notes it holds, and you can drag folders to put them in any order.
 
-One bullet per surface reads better than three fragments. The spacing tweak is too small to mention.
+One bullet per surface reads better than fragments, as long as every change in it belongs to the same group. The spacing tweak is small polish nobody would look for, so it is left out. A fix on the same screen gets its own bullet under Fixed.
 
 ## Changed default
 
@@ -102,7 +102,17 @@ feat(cli): add --since flag to export
 
 **New:** `acme export --since 2026-11-01` exports only notes changed on or after that date.
 
-For a CLI or API, the command, flag or field is the label, so code formatting is right here. When the API has its own entry or developer changelog, its lines go there.
+For a CLI, the command or flag is the label, so code formatting is right here.
+
+## Developer change
+
+```text
+feat(api)!: GET /notes returns archived notes unless archived=false
+```
+
+**Improved**, in the Acme API entry: `GET /notes` returns archived notes too. To keep the old list, add `archived=false` to the request.
+
+What an API sends or accepts goes in the developer entry, even when apps built on it will show more notes.
 
 ## Removal with a replacement
 

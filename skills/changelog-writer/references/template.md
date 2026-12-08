@@ -63,6 +63,21 @@ Dec 10
 - Sentence.
 ```
 
+## A developer entry
+
+API, SDK, webhook payload and other machine-interface changes get their own entry beside the app's, with the same groups and wording rules. It carries the API's own version, or the app's version when the API has none, and counts toward the month's releases.
+
+```markdown
+<a id="api-v2.4.0"></a>
+### Acme API 2.4.0 · Archived notes in note lists
+
+Dec 8
+
+#### Improved
+
+- `GET /notes` returns archived notes too. To keep the old list, add `archived=false` to the request.
+```
+
 ## A new month
 
 Add the month heading above the previous month, and start its count at 1.
