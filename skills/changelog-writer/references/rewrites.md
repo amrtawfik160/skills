@@ -102,7 +102,7 @@ feat(cli): add --since flag to export
 
 **New:** `acme export --since 2026-11-01` exports only notes changed on or after that date.
 
-For a CLI or API, the command, flag or field is the label, so code formatting is right here.
+For a CLI or API, the command, flag or field is the label, so code formatting is right here. When the API has its own entry or developer changelog, its lines go there.
 
 ## Removal with a replacement
 

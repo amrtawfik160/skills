@@ -44,23 +44,25 @@ Dec 8 · Includes 2.3.1
 - **One entry per published release.** The entry date is the short month and day, such as Dec 8. The year lives in the month heading.
 - **Heading.** Product name, version, then a headline of 3 to 7 words naming the two or three changes people will care about most, such as "Shared folders, quick capture and offline search" or "Calmer notifications and faster startup". Sentence case, no period, no marketing words.
 - **Includes line.** When the entry rolls up versions that never got notes of their own, add `Includes 2.3.1` or `Includes 2.3.1 and 2.3.2` after the date.
-- **Groups.** Always New, Improved, Fixed, Removed, in that order. Leave out a group with nothing in it. Add no other groups: no Chores, Refactors, Changed or Breaking. A change people must act on goes first in its group and says what to do.
-- **Audience limits.** A change only some plans get ends with the plan as a tag, such as `` `Teams` ``. A change on one platform starts with it: "On Windows, ...".
-- **Size.** A large release can run to 30 bullets. A patch can be one bullet. Do not pad.
+- **Groups.** Always New, Improved, Fixed, Removed, in that order. Leave out a group with nothing in it. Add no other groups: no Chores, Refactors, Changed or Breaking.
+- **Changes people must act on.** Put each in the group that fits it, Improved for changed behavior and Removed for something gone, first in that group, and say what to do. Order several by how many people they affect.
+- **Audience limits.** A change only some plans get ends with the plan as a tag, such as `` `Teams` ``. A change on one platform starts with it: "On Windows, ...". A change only admins or the person running a self-hosted server will see starts with them or their screen: "Admins can...", "In Admin settings, ...", "When you run the server with `--port`, ...".
+- **Developer changes.** API, SDK and webhook changes for people who build on the product go in their own entry headed by that product, such as "Acme API 2.4.0", or in the project's existing developer changelog. The app's entry keeps only what app users see.
+- **Size.** No cap. A large release can run past 30 bullets and a patch can be one. Merge related changes instead of dropping ones people will notice, and do not pad.
 
 Copy-ready skeletons, including HTML, are in [references/template.md](references/template.md).
 
 ## Writing each line
 
-1. **One change per bullet**, or a few changes to the same screen joined in one sentence. One or two sentences, usually under 40 words, ending with a period.
+1. **One change per bullet**, or a few changes to the same screen that belong in the same group, joined in one sentence. When one screen has a new feature and a fix, write a bullet in each group. One or two sentences, usually under 40 words, ending with a period.
 2. **Present tense, as the product is now.** "Search finds notes by their tags." Never "Added tag search", "We added" or "Users can now".
 3. **Say where, when it helps someone find it.** "In Settings under Sync, ...", "On a shared folder, ...", "While you are offline, ...", "When an upload fails, ...".
-4. **Name controls exactly as the product shows them**, with its capitalization, in plain text: Export as PDF, Try again, Settings under Account. No quotes, bold or code formatting for UI labels. Use code formatting only for what a person types or reads literally: commands, flags, file names, settings keys, API fields.
+4. **Name controls exactly as the product shows them**, with its capitalization, in plain text: Export as PDF, Try again, Settings under Account. No quotes, bold or code formatting for UI labels. Name a label's variable part in words: "Connecting to and the service's name". Name languages in the changelog's own language. Use code formatting only for what a person types or reads literally: commands, flags, file names, settings keys, API fields.
 5. **Talk to the reader as "you".** Call the product by its name or "the app".
 6. **A Fixed line states what works now**, with the old symptom only when readers will recognize it: "Pasting a link into a heading keeps the heading's style instead of turning it into body text." Never "Fixed a bug where..." or "Fixed an issue with...".
 7. **A Removed line says what is gone and what to use instead**: "The Classic theme is gone, and notes that used it switch to Light." A restriction that is lifted also goes here: "Uploads are no longer limited to 25 MB."
 8. **Plain and specific.** No hype (excited, powerful, seamless, blazing, delightful), no exclamation points, no emoji, no "various bug fixes and improvements".
-9. **Numbers only when they are real and measured.** Otherwise state what the person sees: "A long note opens without a pause."
+9. **Numbers only when they are real.** Limits and sizes read from the code, such as "up to 100 MB", are facts. Speed and size claims need a measurement; without one, state what the person sees: "A long note opens without a pause."
 10. **Nothing internal.** No people's names, ticket or pull request numbers, commit hashes, branch names, code names, class names or source file paths.
 
 Commit-style lines rewritten into changelog lines, one for each kind of change, are in [references/rewrites.md](references/rewrites.md).
@@ -77,9 +79,9 @@ Commit-style lines rewritten into changelog lines, one for each kind of change, 
 ## What to leave out
 
 - Changes nobody using the product can notice: refactors, tests, CI, build scripts, code style, internal docs and tooling.
-- Dependency bumps, unless people notice the result, such as a security fix or a newly supported platform. Then describe the result.
-- Work that was added and reverted, or added and removed again, within the same release.
-- Fixes for bugs that never shipped in a published version.
+- Dependency bumps, unless people notice the result, such as a security fix or a newly supported platform. Then describe the result. If you cannot find a result, leave the bump out.
+- Work that was added and reverted, or added and removed again, within the versions the entry covers.
+- Fixes for bugs that appeared and were fixed within the versions the entry covers. Describe the final state instead.
 
 For a security fix, say what is safer and whom it protects, never how to exploit the old behavior.
 
@@ -91,7 +93,7 @@ For a security fix, say what is safer and whom it protects, never how to exploit
 4. **Merge and classify.** Join changes to the same surface into one bullet, then put each bullet in its group.
 5. **Order.** In each group, put the change most people will notice first, and keep bullets about the same area next to each other.
 6. **Headline.** Name the top two or three items from New and Improved in 3 to 7 words.
-7. **Place it.** Add the entry at the top of its month, adding the month heading if it is missing. Update the month's release count and the Updated line at the top of the file. Roll versions with no entry of their own into an Includes line.
+7. **Place it.** Add the entry at the top of its month, adding the month heading if it is missing. Update the month's release count, and set the Updated line at the top of the file to the newest entry's date. Roll versions with no entry of their own into an Includes line.
 8. **Check.** Go through the checklist below, fix what fails, then show the result.
 
 Never invent a version number, a date or a feature. If one is missing, ask, or leave a visible placeholder such as `X.Y.Z`.
