@@ -4,12 +4,8 @@ An agent skill that writes clean, user-facing changelogs and release notes. Give
 
 ## What an entry looks like
 
-```markdown
-## December 2026
+This is part of the worked example in [`references/example.md`](skills/changelog-writer/references/example.md), rendered as it appears in a changelog:
 
-1 release
-
-<a id="v3.2.0"></a>
 ### Larder 3.2.0 · Recipe import, shared lists and drag-to-plan
 
 Dec 8 · Includes 3.1.1
@@ -32,7 +28,6 @@ Dec 8 · Includes 3.1.1
 #### Removed
 
 - Restore backup no longer accepts the old .larder backup files. To keep one, open it in Larder 3.1 and choose Export as JSON before you update.
-```
 
 ## Install
 
