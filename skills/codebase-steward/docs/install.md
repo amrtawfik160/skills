@@ -3,7 +3,7 @@
 ## Recommended: choose your agent
 
 ```sh
-npx skills add amrtawfik160/codebase-steward
+npx skills add amrtawfik160/skills --skill codebase-steward
 ```
 
 The [Skills CLI](https://skills.sh/docs/cli) prompts for your agent and installation scope. Its current requirement is Node.js 22.20+. The core instructions do not require Node; only the installer and optional tools do
@@ -11,7 +11,7 @@ The [Skills CLI](https://skills.sh/docs/cli) prompts for your agent and installa
 To install globally for Claude Code without prompts:
 
 ```sh
-npx skills add amrtawfik160/codebase-steward --skill codebase-steward -a claude-code -g -y
+npx skills add amrtawfik160/skills --skill codebase-steward -a claude-code -g -y
 ```
 
 For Codex, replace `claude-code` with `codex`. Omit `-g` for project-only installation. Set `DISABLE_TELEMETRY=1` if you want to disable the third-party installer's telemetry; the bundled inspector and guard make no network requests
@@ -21,13 +21,14 @@ Start a new agent session and ask it to use `codebase-steward`. Automatic select
 ## Manual: Claude Code
 
 ```sh
+git clone https://github.com/amrtawfik160/skills.git ~/skills-repo
 mkdir -p ~/.claude/skills
-git clone https://github.com/amrtawfik160/codebase-steward.git ~/.claude/skills/codebase-steward
+cp -r ~/skills-repo/skills/codebase-steward ~/.claude/skills/codebase-steward
 ```
 
-For a project-local installation, clone into `.claude/skills/codebase-steward` inside the project instead
+For a project-local installation, copy into `.claude/skills/codebase-steward` inside the project instead
 
-If the destination already exists, review it before updating. Never overwrite local modifications blindly. To update a clean Git clone, run `git pull --ff-only` from that clone; for Skills CLI installations use `npx skills update`
+If the destination already exists, review it before updating. Never overwrite local modifications blindly. To update, run `git pull --ff-only` in your clone of the skills repository and copy the folder again; for Skills CLI installations use `npx skills update`
 
 ## Other agents
 

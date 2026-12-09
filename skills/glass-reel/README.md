@@ -4,7 +4,7 @@ A [Claude Code](https://claude.com/claude-code) skill that makes vertical 9:16 n
 
 ![Eight frames from the FREEZE reel](reference/look.png)
 
-Everything the skill needs is in this repository: the method, the runtime, the build pipeline, and one finished example reel (FREEZE, about the Binance hack, 88.4 s). You supply an OpenAI API key for the voice.
+Everything the skill needs is in this skill folder: the method, the runtime, the build pipeline, and one finished example reel (FREEZE, about the Binance hack, 88.4 s). You supply an OpenAI API key for the voice.
 
 ## What it does
 
@@ -25,10 +25,12 @@ Everything the skill needs is in this repository: the method, the runtime, the b
 
 ## Install
 
-1. Clone the repository into your Claude Code skills folder:
+1. Install the skill into your Claude Code skills folder. With the Skills CLI, run `npx skills add amrtawfik160/skills --skill glass-reel`, or copy the folder from a clone of the skills repository:
 
    ```bash
-   git clone https://github.com/amrtawfik160/glass-reel ~/.claude/skills/glass-reel
+   git clone https://github.com/amrtawfik160/skills.git ~/skills-repo
+   mkdir -p ~/.claude/skills
+   cp -r ~/skills-repo/skills/glass-reel ~/.claude/skills/glass-reel
    ```
 
 2. Run the one-time setup. It installs KaTeX and a font into `~/.cache/explainer-reel`, and makes a Python venv at `~/.venvs/mer` with numpy, scipy, soundfile and faster-whisper:
@@ -74,7 +76,7 @@ It delivers an MP4 and a cover image, and it posts nothing unless you ask.
 
 - FREEZE covers the Binance hack of 29 Oct 2026. Its facts were checked against reports less than 24 hours old, and figures may have changed since. `research.md` lists every source.
 - The look is modelled on a reel by the creator 0x100x. Their video is not included, and no wording is reused.
-- The logo files are not in this repository; [THIRD_PARTY.md](THIRD_PARTY.md) says where to fetch each one.
+- The logo files are not in this skill folder; [THIRD_PARTY.md](THIRD_PARTY.md) says where to fetch each one.
 - `BRIEF.md` mentions the `explainer-reel` and `sketch-reel` skills. The pipeline from `explainer-reel` ships here in `pipeline/`.
 - The reference files record what worked and what failed on a real reel. "The user" in them is the person the reel was made for.
 

@@ -6,7 +6,7 @@
 | `assets/fonts/BebasNeue-400.woff2` | [Bebas Neue](https://github.com/dharmatype/Bebas-Neue) by Dharma Type | SIL Open Font License 1.1 |
 | `assets/fonts/Montserrat-*.woff2` | [Montserrat](https://github.com/JulietaUla/Montserrat) by Julieta Ulanovsky and contributors | SIL Open Font License 1.1 |
 | `assets/fonts/Inter-500.woff2` | [Inter](https://github.com/rsms/inter) by Rasmus Andersson | SIL Open Font License 1.1 |
-| `pipeline/` | The reel build pipeline, shared with [sketch-reel](https://github.com/amrtawfik160/sketch-reel) | MIT (this repository's license) |
+| `pipeline/` | The reel build pipeline, shared with [sketch-reel](../sketch-reel) | MIT (this repository's license) |
 
 The font licence and copyright lines are in [`assets/fonts/OFL.txt`](assets/fonts/OFL.txt).
 

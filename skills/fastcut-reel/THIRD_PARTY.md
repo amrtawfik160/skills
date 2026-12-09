@@ -7,7 +7,7 @@
 | `assets/fonts/Anton-400.woff2` | [Anton](https://github.com/googlefonts/AntonFont) by Vernon Adams | SIL Open Font License 1.1 |
 | `assets/fonts/BebasNeue-400.woff2` | [Bebas Neue](https://github.com/dharmatype/Bebas-Neue) by Dharma Type | SIL Open Font License 1.1 |
 | `assets/fonts/Montserrat-*.woff2` | [Montserrat](https://github.com/JulietaUla/Montserrat) by Julieta Ulanovsky and contributors | SIL Open Font License 1.1 |
-| `pipeline/` | The reel build pipeline, shared with [glass-reel](https://github.com/amrtawfik160/glass-reel) and [sketch-reel](https://github.com/amrtawfik160/sketch-reel) | MIT (this repository's licence) |
+| `pipeline/` | The reel build pipeline, shared with [glass-reel](../glass-reel) and [sketch-reel](../sketch-reel) | MIT (this repository's licence) |
 | `reference/look.png` | A frame sheet of the example reel: stills of Pixabay clips listed in `examples/egp/media/USED.tsv` (Pixabay Content License) and one frame of the Safi card (the author's own product), under our own words and cards | The stills keep their own licences; the MIT licence does not cover them |
 
 The font licence and copyright lines are in [`assets/fonts/OFL.txt`](assets/fonts/OFL.txt).

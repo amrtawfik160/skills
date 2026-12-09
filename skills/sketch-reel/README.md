@@ -4,7 +4,7 @@ A [Claude Code](https://claude.com/claude-code) skill that makes vertical 9:16 e
 
 ![Eight frames from the Valor breakdown reel](reference/look.png)
 
-Everything the skill needs is in this repository: the method, the theme, the build pipeline, and seven finished example reels. You supply an OpenAI API key for the voice.
+Everything the skill needs is in this skill folder: the method, the theme, the build pipeline, and seven finished example reels. You supply an OpenAI API key for the voice.
 
 ## What it does
 
@@ -30,10 +30,12 @@ Everything the skill needs is in this repository: the method, the theme, the bui
 
 ## Install
 
-1. Clone the repository into your Claude Code skills folder:
+1. Install the skill into your Claude Code skills folder. With the Skills CLI, run `npx skills add amrtawfik160/skills --skill sketch-reel`, or copy the folder from a clone of the skills repository:
 
    ```bash
-   git clone https://github.com/amrtawfik160/sketch-reel ~/.claude/skills/sketch-reel
+   git clone https://github.com/amrtawfik160/skills.git ~/skills-repo
+   mkdir -p ~/.claude/skills
+   cp -r ~/skills-repo/skills/sketch-reel ~/.claude/skills/sketch-reel
    ```
 
 2. Run the one-time setup. It installs KaTeX and a font into `~/.cache/explainer-reel`, and makes a Python venv at `~/.venvs/mer` with numpy, scipy, soundfile and faster-whisper:
@@ -83,7 +85,7 @@ It delivers an MP4 and a cover image, and it posts nothing unless you ask.
 
 - The people and products in the examples are real: Valor, an AI engineer built by Tom Counsell; Jev, an AI decision model; Dark Horse Labs, a list of open-source projects; Matt Pocock, a coding teacher whose idea the CARE reel retells; and the AI models and companies in the iceberg reel. Nadia in the CARE reel is invented. The names of Valor's client companies are replaced with "Client A" to "Client F".
 - The facts in the example scripts were checked against their sources in October 2026. Each `lines.py` (and the `script.md` and `research.md` files) lists them.
-- The iceberg example draws real logos, which are third-party trademarks. The logo files are not in this repository; `examples/iceberg/lines.py` says where to fetch each one.
+- The iceberg example draws real logos, which are third-party trademarks. The logo files are not in this skill folder; `examples/iceberg/lines.py` says where to fetch each one.
 - The reference files record what worked and what failed on real reels. "The creator" in them is the person those reels were made for.
 
 ## License

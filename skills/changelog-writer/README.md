@@ -4,7 +4,7 @@ An agent skill that writes clean, user-facing changelogs and release notes. Give
 
 ## What an entry looks like
 
-This is part of the worked example in [`references/example.md`](skills/changelog-writer/references/example.md), rendered as it appears in a changelog:
+This is part of the worked example in [`references/example.md`](references/example.md), rendered as it appears in a changelog:
 
 ### Larder 3.2.0 · Recipe import, shared lists and drag-to-plan
 
@@ -31,7 +31,7 @@ Dec 8 · Includes 3.1.1
 
 ## Install
 
-Copy `skills/changelog-writer` into your agent's skills folder, for example `~/.claude/skills/changelog-writer` for Claude Code, or into `.claude/skills/` inside a project to share it with everyone working there.
+Copy the `skills/changelog-writer` folder of the [skills repository](https://github.com/amrtawfik160/skills) into your agent's skills folder, for example `~/.claude/skills/changelog-writer` for Claude Code, or into `.claude/skills/` inside a project to share it with everyone working there.
 
 ## Use
 
@@ -42,7 +42,7 @@ Ask your agent for release notes, for example:
 - "Turn these merged pull requests into release notes."
 - "Clean up our changelog so every line reads the same way."
 
-The rules, steps and checklist are in [`skills/changelog-writer/SKILL.md`](skills/changelog-writer/SKILL.md). The `references/` folder holds copy-ready templates (Markdown and HTML), commit-to-changelog rewrites for each kind of change, and a full worked example.
+The rules, steps and checklist are in [`SKILL.md`](SKILL.md). The `references/` folder holds copy-ready templates (Markdown and HTML), commit-to-changelog rewrites for each kind of change, and a full worked example.
 
 ## License
 

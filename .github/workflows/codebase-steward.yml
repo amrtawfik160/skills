@@ -1,7 +1,13 @@
-name: Checks
+name: Codebase steward checks
 on:
   push:
+    paths:
+      - "skills/codebase-steward/**"
+      - ".github/workflows/codebase-steward.yml"
   pull_request:
+    paths:
+      - "skills/codebase-steward/**"
+      - ".github/workflows/codebase-steward.yml"
 permissions:
   contents: read
 jobs:
@@ -12,6 +18,9 @@ jobs:
         os: [ubuntu-latest, windows-latest]
         node: [22, 24]
     runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: skills/codebase-steward
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

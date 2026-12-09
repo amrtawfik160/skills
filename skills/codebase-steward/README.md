@@ -4,7 +4,7 @@
 
 A practical skill for coding agents that fixes root causes, checks real behavior, and tells you when your codebase needs a better design
 
-[![Checks](https://github.com/amrtawfik160/codebase-steward/actions/workflows/checks.yml/badge.svg)](https://github.com/amrtawfik160/codebase-steward/actions/workflows/checks.yml)
+[![Checks](https://github.com/amrtawfik160/skills/actions/workflows/codebase-steward.yml/badge.svg)](https://github.com/amrtawfik160/skills/actions/workflows/codebase-steward.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 ## Start in one minute
@@ -12,7 +12,7 @@ A practical skill for coding agents that fixes root causes, checks real behavior
 Install into your preferred agent using the [Skills CLI](https://skills.sh/docs/cli):
 
 ```sh
-npx skills add amrtawfik160/codebase-steward
+npx skills add amrtawfik160/skills --skill codebase-steward
 ```
 
 Then give your agent a normal task:

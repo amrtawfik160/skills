@@ -19,13 +19,15 @@ It stays safe by default: no sending, publishing, purchasing, or touching real d
 ## Install
 
 ```sh
-npx skills add amrtawfik160/qa-testing
+npx skills add amrtawfik160/skills --skill qa-testing
 ```
 
-Listed on [skills.sh](https://skills.sh/amrtawfik160/qa-testing/qa-testing). Or install by hand:
+Listed on [skills.sh](https://skills.sh/amrtawfik160/qa-testing/qa-testing). Or install by hand from a clone of the skills repository:
 
 ```sh
-git clone https://github.com/amrtawfik160/qa-testing ~/.agents/skills/qa-testing
+git clone https://github.com/amrtawfik160/skills.git ~/skills-repo
+mkdir -p ~/.agents/skills
+cp -r ~/skills-repo/skills/qa-testing ~/.agents/skills/qa-testing
 ```
 
 Then link it where your agent looks for skills, for example:

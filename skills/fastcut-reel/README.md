@@ -4,7 +4,7 @@ A [Claude Code](https://claude.com/claude-code) skill that makes vertical 9:16 r
 
 ![Twelve frames from the Egyptian pound reel](reference/look.png)
 
-Everything the skill needs is in this repository: the method, the runtime, the build pipeline, and one finished example (the Egyptian pound reel, 60.8 s). You supply an OpenAI API key for the voice and a free Pixabay API key for the clips.
+Everything the skill needs is in this skill folder: the method, the runtime, the build pipeline, and one finished example (the Egyptian pound reel, 60.8 s). You supply an OpenAI API key for the voice and a free Pixabay API key for the clips.
 
 ## What it does
 
@@ -29,10 +29,12 @@ Everything the skill needs is in this repository: the method, the runtime, the b
 
 ## Install
 
-1. Clone the repository into your Claude Code skills folder:
+1. Install the skill into your Claude Code skills folder. With the Skills CLI, run `npx skills add amrtawfik160/skills --skill fastcut-reel`, or copy the folder from a clone of the skills repository:
 
    ```bash
-   git clone https://github.com/amrtawfik160/fastcut-reel ~/.claude/skills/fastcut-reel
+   git clone https://github.com/amrtawfik160/skills.git ~/skills-repo
+   mkdir -p ~/.claude/skills
+   cp -r ~/skills-repo/skills/fastcut-reel ~/.claude/skills/fastcut-reel
    ```
 
 2. Run the one-time setup. It installs KaTeX and a font into `~/.cache/explainer-reel`, makes a Python venv at `~/.venvs/mer` (numpy, scipy, soundfile, faster-whisper, Pillow), and fetches HyperFrames' Chrome. To use a Python you already have, set `MER_PYTHON` to it first.
@@ -103,8 +105,8 @@ bash $S/render.sh egp                                  # renders/egp.mp4
 ## Notes
 
 - The EGP reel's facts were checked on 4 Nov 2026. The exchange rate moves daily; `research.md` lists every source.
-- Safi, the budget app shown in the example's L10, is the author's own product. Its screens are not in this repository (apart from one frame in `reference/look.png`); `fetch.sh` takes them from its public site.
-- No clip files, voice audio or rendered videos are in this repository. `reference/look.png` holds 12 stills of the finished reel, which show frames of the Pixabay clips and the Safi card; see [THIRD_PARTY.md](THIRD_PARTY.md) for their licences. `media/USED.tsv` lists every clip by its Pixabay id and creator, and `fetch.sh` downloads them with your own key under the Pixabay Content License.
+- Safi, the budget app shown in the example's L10, is the author's own product. Its screens are not in this skill folder (apart from one frame in `reference/look.png`); `fetch.sh` takes them from its public site.
+- No clip files, voice audio or rendered videos are in this skill folder. `reference/look.png` holds 12 stills of the finished reel, which show frames of the Pixabay clips and the Safi card; see [THIRD_PARTY.md](THIRD_PARTY.md) for their licences. `media/USED.tsv` lists every clip by its Pixabay id and creator, and `fetch.sh` downloads them with your own key under the Pixabay Content License.
 - The reference files record what worked and what failed on real reels. "The user" in them is the person the reels were made for.
 
 ## License

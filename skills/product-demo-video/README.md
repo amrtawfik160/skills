@@ -20,8 +20,8 @@ Works with any agent that reads `SKILL.md` skills, such as Claude Code. The scri
 Requirements are Node 20 or newer, Python 3 with Pillow and numpy, and ffmpeg.
 
 ```bash
-git clone https://github.com/amrtawfik160/product-demo-video.git
-cd product-demo-video/skills/product-demo-video
+git clone https://github.com/amrtawfik160/skills.git skills-repo
+cd skills-repo/skills/product-demo-video
 npm install
 npx playwright install chromium
 pip install pillow numpy
@@ -39,7 +39,7 @@ Then ask for a demo video of your app. The agent reads `SKILL.md` and follows it
 
 ## Try the bundled example
 
-The example is a one-file page in `examples/tiny-app/`. Its data comes from a faked `/api/plan` response. Run this from `skills/product-demo-video`, where the install steps left you.
+The example is a one-file page in `examples/tiny-app/`. Its data comes from a faked `/api/plan` response. Run this from `skills-repo/skills/product-demo-video`, where the install steps left you.
 
 ```bash
 node scripts/run.mjs examples/tiny-app/demo.config.json
@@ -54,7 +54,7 @@ That captures the page, builds the overlays and sound, composes the film and run
 3. Add `camera` moves and `captions` that reference those marks.
 4. Run `--dry`, then `--draft`, then the full render, and read the contact sheets after each.
 
-The full field list is in `skills/product-demo-video/references/config.md`. Ways to get mock data into an app are in `references/mocking.md`. Read `references/pitfalls.md` before the first capture on a new app.
+The full field list is in `references/config.md`. Ways to get mock data into an app are in `references/mocking.md`. Read `references/pitfalls.md` before the first capture on a new app.
 
 ## How it works
 
@@ -73,7 +73,7 @@ The full field list is in `skills/product-demo-video/references/config.md`. Ways
 - [Pillow](https://python-pillow.org) and [NumPy](https://numpy.org) compose frames and synthesize audio.
 - [FFmpeg](https://ffmpeg.org) encodes and measures the video.
 
-The cursor art, caption styling, camera easing and sounds are original to this repository. Nothing is copied from other skills.
+The cursor art, caption styling, camera easing and sounds are original to this skill. Nothing is copied from other skills.
 
 ## Licence
 
