@@ -12,6 +12,7 @@ Agent skills for Claude Code, Codex, Cursor and other agents that read the [Agen
 | [ux-review](skills/ux-review) | Reviews the UX of a screen or flow on the running product, backed by evidence. | `npx skills add amrtawfik160/skills --skill ux-review` |
 | [product-demo-video](skills/product-demo-video) | Turns a real web app into a short demo video with mock data, cursor, zooms and captions. | `npx skills add amrtawfik160/skills --skill product-demo-video` |
 | [fastcut-reel](skills/fastcut-reel) | Makes a vertical fast-cut reel from real video clips cut on the spoken words. | `npx skills add amrtawfik160/skills --skill fastcut-reel` |
+| [game-dashboard](skills/game-dashboard) | Turns your work into a small pixel-art building where robots carry the real jobs. | `npx skills add amrtawfik160/skills --skill game-dashboard` |
 | [glass-reel](skills/glass-reel) | Makes a vertical news-explainer reel in a glass-and-chrome style. | `npx skills add amrtawfik160/skills --skill glass-reel` |
 | [sketch-reel](skills/sketch-reel) | Makes a vertical reel in a hand-drawn Excalidraw sketch style. | `npx skills add amrtawfik160/skills --skill sketch-reel` |
 
