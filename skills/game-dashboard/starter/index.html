@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Night bakery</title>
+<style>
+  :root { --ink: #2b1d2a; --paper: #fbe9cf; --crust: #d98b45; --berry: #a3324b; --leaf: #3f7d5b; --ground: #3a2836; }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body { display: grid; grid-template-rows: minmax(220px, 1fr) auto; background: var(--ground); color: var(--paper); font: 16px/1.45 "Trebuchet MS", "Avenir Next", "Segoe UI", sans-serif; }
+  #stage { position: relative; min-height: 0; overflow: hidden; }
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; cursor: pointer; }
+  #desk { width: min(960px, 100%); margin: 0 auto; padding: 16px 20px 20px; }
+  h1 { margin: 0 0 12px; font-size: 22px; line-height: 1.25; }
+  #rooms { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; margin: 0; padding: 0; list-style: none; }
+  button { font: inherit; color: inherit; cursor: pointer; border: 0; }
+  button:focus-visible { outline: 3px solid var(--crust); outline-offset: 2px; }
+  #rooms button { width: 100%; height: 100%; min-height: 72px; padding: 10px 12px; text-align: left; background: #4c3646; border-top: 4px solid #6b5063; }
+  #rooms button:hover, #rooms [aria-pressed=true] { background: #5d4456; }
+  #rooms b, #rooms span { display: block; }
+  #rooms span { font-size: 14px; color: #e2c9b4; }
+  #rooms .working { border-color: var(--crust); }
+  #rooms .waiting { border-color: #ffd76a; }
+  #rooms .stuck { border-color: #ff7a70; }
+  #more { min-height: 3em; margin: 12px 0; max-width: 70ch; }
+  #pretend { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 14px; }
+  #pretend button { min-height: 40px; padding: 6px 12px; background: transparent; box-shadow: inset 0 0 0 1px #8a6c80; }
+  #pretend [aria-pressed=true] { background: var(--paper); color: var(--ink); box-shadow: none; }
+  @media (max-width: 640px) { #rooms { grid-template-columns: 1fr 1fr; } #desk { padding: 12px 14px 16px; } h1 { font-size: 19px; } }
+</style>
+</head>
+<body>
+<div id="stage"><canvas aria-hidden="true"></canvas></div>
+<main id="desk">
+  <h1 id="now" aria-live="polite"></h1>
+  <ul id="rooms"></ul>
+  <p id="more"></p>
+  <div id="pretend"><span>This bakery is made up. Try:</span></div>
+</main>
+
+<script type="module">
+// ---------------------------------------------------------------- 1. YOUR WORK
+// Change this part first. SOURCE is an address that answers with the state below; null plays the made-up days.
+//   { "readAt": "2026-05-04T08:00:00Z", "jobs": [{ "id": "a1", "name": "Rye loaf", "room": "oven", "status": "working", "note": "" }] }
+// status: working, waiting (a person has to decide) or stuck (it broke)
+const SOURCE = null;
+const READ_EVERY = 5000;       // ms
+const STALE_AFTER = 60000;     // ms without news before the screen says so
+
+const ROOMS = {
+  orders: { name: 'Orders', does: 'Reads each new order and writes the recipe card.', floor: 0, side: 0 },
+  mixing: { name: 'Mixing', does: 'Weighs the flour and makes the dough.', floor: 0, side: 1 },
+  oven: { name: 'Oven', does: 'Bakes the bread and watches the heat.', floor: 1, side: 0 },
+  counter: { name: 'Counter', does: 'Holds finished bread until you say it may go out.', floor: 1, side: 1 },
+};
+
+const job = (room, status = 'working', note = '') => ({ id: 'rye', name: 'Rye loaf', room, status, note });
+const DAYS = {
+  'Nothing to do': () => [],
+  'An order comes in': (s) => [job(['orders', 'mixing', 'oven', 'counter'][Math.min(3, Math.floor(s / 9))], s > 34 ? 'waiting' : 'working', s > 34 ? 'Baked. May it go out?' : '')],
+  'It needs you': () => [job('counter', 'waiting', 'Baked. May it go out?')],
+  'Something broke': () => [job('oven', 'stuck', 'The oven stays cold. Check its plug, then start again.')],
+  'No news': () => [job('mixing')],
+};
+
+// ---------------------------------------------------------------- 2. THE STATE: the only thing the drawing may read
+let state = { readAt: 0, jobs: [] }, day = 'Nothing to do', dayFrom = performance.now(), picked = null;
+const read = async () => {
+  if (!SOURCE) {
+    state = { readAt: day === 'No news' ? Date.now() - 14 * 60000 : Date.now(), jobs: DAYS[day]((performance.now() - dayFrom) / 1000) };
+  } else {
+    try {
+      const got = await (await fetch(SOURCE, { cache: 'no-store' })).json();
+      if (!Array.isArray(got.jobs) || !Date.parse(got.readAt)) throw new Error('not a state');
+      state = { readAt: Date.parse(got.readAt), jobs: got.jobs };
+    } catch { /* the last state stays on screen, and its age says that news stopped */ }
+  }
+  tell();
+};
+const stale = () => !(Date.now() - state.readAt < STALE_AFTER);
+const inRoom = (id) => state.jobs.filter((j) => j.room === id);
+const statusOf = (id) => ['stuck', 'waiting', 'working'].find((s) => inRoom(id).some((j) => j.status === s)) || 'asleep';
+
+// ---------------------------------------------------------------- 3. THE WORDS: everything the picture says, readable without it
+const $ = (id) => document.getElementById(id);
+const text = (el, s) => { if (el.textContent !== s) el.textContent = s; };
+const SAYS = { asleep: 'Asleep', working: 'Working', waiting: 'Waits for you', stuck: 'Stuck' };
+for (const id in ROOMS) {
+  const li = document.createElement('li'), b = document.createElement('button');
+  b.append(document.createElement('b'), document.createElement('span'));
+  b.firstChild.textContent = ROOMS[id].name;
+  b.onclick = () => { picked = picked === id ? null : id; tell(); };
+  li.append(b); $('rooms').append(li); ROOMS[id].button = b;
+}
+if (!SOURCE) for (const name in DAYS) {
+  const b = document.createElement('button');
+  b.textContent = name;
+  b.onclick = () => { day = name; dayFrom = performance.now(); allHome(); read(); };
+  $('pretend').append(b);
+}
+$('pretend').hidden = !!SOURCE;
+if (SOURCE) $('pretend').style.display = 'none';
+
+const headline = () => {
+  if (!state.readAt) return 'Waiting for the first news.';
+  if (stale()) return `No news since ${new Date(state.readAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}. This is how it was then.`;
+  const n = (s) => state.jobs.filter((j) => j.status === s);
+  if (n('stuck').length) return `${n('stuck')[0].name} is stuck.`;
+  if (n('waiting').length) return `${n('waiting')[0].name} waits for you.`;
+  if (n('working').length) return n('working').map((j) => `${j.name}: ${ROOMS[j.room]?.name.toLowerCase() ?? j.room}`).join(', ') + '.';
+  return 'Everyone is asleep. There is nothing to bake.';
+};
+const tell = () => {
+  text($('now'), headline());
+  for (const id in ROOMS) {
+    const { button } = ROOMS[id], s = statusOf(id), names = inRoom(id).map((j) => j.name).join(', ');
+    button.className = s;
+    button.setAttribute('aria-pressed', picked === id);
+    text(button.lastChild, (stale() && s !== 'asleep' ? 'Last seen: ' + SAYS[s].toLowerCase() : SAYS[s]) + (names ? `, ${names}` : ''));
+  }
+  // a job in a room that nobody drew is said here, so it is never lost
+  const lost = state.jobs.filter((j) => !ROOMS[j.room]).map((j) => `${j.name} is in “${j.room}”, which has no room here.`);
+  const notes = (jobs) => jobs.filter((j) => j.note).map((j) => `${j.name}: ${j.note}`);
+  const more = picked ? [ROOMS[picked].does, ...notes(inRoom(picked))] : notes(state.jobs.filter((j) => ROOMS[j.room]));
+  text($('more'), [...lost, ...more].join(' ') || 'Press a room to see what happens there.');
+  document.querySelectorAll('#pretend button').forEach((b) => b.setAttribute('aria-pressed', b.textContent === day));
+};
+
+// ---------------------------------------------------------------- 4. THE ART: small rectangles, light from the top left
+const W = 320, H = 164, GROUND = 146, LIFT = 153, still = matchMedia('(prefers-reduced-motion: reduce)');
+const cv = document.querySelector('canvas'), screen = cv.getContext('2d');
+let c = screen;
+const box = (x, y, w, h, col, a = 1) => { c.globalAlpha = a; c.fillStyle = col; c.fillRect(Math.round(x), Math.round(y), w, h); c.globalAlpha = 1; };
+// one solid thing: dark edge, light on top and left, shade below and right
+const block = (x, y, w, h, [dark, mid, light]) => {
+  box(x - 1, y - 1, w + 2, h + 2, '#241722'); box(x, y, w, h, mid);
+  box(x, y, w, 1, light); box(x, y, 1, h, light); box(x, y + h - 1, w, 1, dark); box(x + w - 1, y + 1, 1, h - 1, dark);
+};
+const WOOD = ['#7a4427', '#a8653a', '#d08c52'], STEEL = ['#5d6a78', '#8796a3', '#c3d0d4'], BRICK = ['#6e2636', '#94394a', '#b95560'], CREAM = ['#c7a98a', '#ecd3ae', '#fff1d6'];
+const at = (id) => ({ x: ROOMS[id].side ? 171 : 45, y: ROOMS[id].floor ? 94 : 40 });   // top left corner of a room, 104 by 50
+const floorY = (f) => (f ? 144 : 90);
+const spot = (id) => at(id).x + (ROOMS[id].side ? 34 : 62);   // where its robot works
+
+// letters are colours, a dot is empty. Three poses are enough to read as alive
+const COLOUR = { k: '#241722', s: '#8796a3', l: '#c3d0d4', d: '#5d6a78', e: '#ffe08a', r: '#e2604f', w: '#fff1d6', a: '#ecd3ae' };
+const HEAD = ['.....r......', '.....k......', '..kkkkkkkk..', '.kllllllssk.', '.klkkkkkksk.', '.klkekkeksk.', '.klkkkkkksk.', '..kkkkkkkk..'];
+const POSE = {
+  stand: [...HEAD, '.kwwwwwwwwk.', 'kskwwaawwksk', 'kskwwwwwwksk', '.kkaaaaaakk.', '...ks..ks...', '...kk..kk...'],
+  step: [...HEAD, '.kwwwwwwwwk.', 'kskwwaawwksk', 'kskwwwwwwksk', '.kkaaaaaakk.', '..ks....ks..', '..kk....kk..'],
+  sleep: ['............', '............', '............', '............', '..kkkkkkkk..', '.kllllllssk.', '.klkkkkkksk.', '.kldkkkkdsk.', '.klkkkkkksk.', '..kkkkkkkk..', '.kwwwwwwwwk.', 'kskwwaawwksk', 'kksaaaaaaskk', '.kkkkkkkkkk.'],
+};
+const sprite = (rows, x, y) => rows.forEach((row, j) => [...row].forEach((ch, i) => ch !== '.' && box(x + i, y + j, 1, 1, COLOUR[ch])));
+const loaf = (x, y) => { box(x - 1, y + 5, 12, 2, '#241722'); box(x, y + 1, 10, 4, '#a8562c'); box(x + 1, y, 8, 3, '#d98b45'); box(x + 2, y, 6, 1, '#f3bf78'); [2, 5, 8].forEach((i) => box(x + i, y + 1, 1, 2, '#fbe0ac')); };
+
+const house = () => {
+  block(40, 36, 240, 110, BRICK);
+  for (let y = 38; y < 144; y += 4) for (let x = 41 + ((y / 4) & 1) * 4; x < 278; x += 8) box(x, y, 1, 3, '#7d2c3c');
+  block(34, 30, 252, 5, WOOD);
+  block(232, 12, 14, 17, BRICK); block(230, 9, 18, 3, WOOD);
+  // the sign is a loaf, so no letters have to be drawn
+  box(82, 24, 2, 6, '#241722'); box(104, 24, 2, 6, '#241722');
+  block(74, 12, 40, 12, WOOD); box(80, 15, 28, 6, '#a8562c'); box(82, 14, 24, 5, '#d98b45'); box(84, 14, 20, 1, '#f3bf78'); [87, 93, 99].forEach((x) => box(x, 15, 2, 3, '#fbe0ac'));
+  const paint = { orders: ['#4e8a83', '#3f746f'], mixing: ['#d9a566', '#c18f55'], oven: ['#a45a4b', '#8d4a40'], counter: ['#6c8f5c', '#5a7b4e'] };
+  for (const id in ROOMS) {
+    const { x, y } = at(id), [wall, low] = paint[id];
+    box(x - 1, y - 1, 106, 52, '#241722'); box(x, y, 104, 50, wall); box(x, y + 32, 104, 18, low); box(x, y + 31, 104, 1, '#fff1d6', 0.5);
+    for (let i = 0; i < 104; i += 8) box(x + i, y + 48, 7, 2, i % 16 ? '#a8653a' : '#7a4427');
+    box(x + 51, y, 2, 4, '#241722'); box(x + 48, y + 4, 8, 2, '#ffe08a');
+  }
+  let { x, y } = at('orders');
+  block(x + 8, y + 9, 34, 19, WOOD);
+  [[11, '#fff1d6'], [19, '#ffe08a'], [27, '#fff1d6'], [35, '#f2b6a0']].forEach(([i, col], n) => { box(x + i, y + 12 + (n & 1), 5, 8, col); box(x + i + 1, y + 14 + (n & 1), 3, 1, '#8d4a40'); box(x + i + 1, y + 16 + (n & 1), 2, 1, '#8d4a40'); });
+  block(x + 22, y + 36, 36, 3, WOOD); block(x + 25, y + 39, 3, 9, WOOD); block(x + 52, y + 39, 3, 9, WOOD);
+  block(x + 36, y + 31, 12, 4, CREAM); box(x + 38, y + 32, 7, 1, '#8d4a40');
+  block(x + 80, y + 10, 16, 14, STEEL); box(x + 82, y + 12, 12, 10, '#fff1d6');
+  ({ x, y } = at('mixing'));
+  block(x + 58, y + 14, 40, 2, WOOD); [[60, '#ecd3ae'], [70, '#f2b6a0'], [80, '#ecd3ae'], [90, '#c3d0d4']].forEach(([i, col]) => block(x + i, y + 6, 6, 7, ['#8d4a40', col, '#fff1d6']));
+  block(x + 60, y + 38, 34, 10, STEEL); block(x + 66, y + 30, 22, 7, STEEL); box(x + 68, y + 31, 18, 2, '#fff1d6');
+  block(x + 8, y + 36, 11, 12, CREAM); block(x + 11, y + 27, 9, 9, CREAM); box(x + 11, y + 41, 5, 3, '#a8653a');
+  ({ x, y } = at('oven'));
+  block(x + 6, y + 14, 42, 34, BRICK); block(x + 22, y, 10, 13, BRICK); box(x + 13, y + 22, 28, 20, '#241722'); box(x + 15, y + 20, 24, 2, '#241722');
+  block(x + 82, y + 8, 2, 40, WOOD); block(x + 78, y + 5, 10, 8, WOOD);
+  ({ x, y } = at('counter'));
+  block(x + 52, y + 8, 44, 2, WOOD); block(x + 52, y + 20, 44, 2, WOOD);
+  // empty baskets and a plant: a loaf here would look like finished work
+  [[56, 3], [72, 3], [82, 15]].forEach(([i, q]) => { block(x + i, y + q, 11, 4, WOOD); box(x + i + 1, y + q + 1, 9, 1, '#7a4427'); });
+  block(x + 60, y + 15, 6, 4, BRICK); box(x + 59, y + 11, 3, 3, '#a9d08a'); box(x + 62, y + 9, 3, 5, '#8dbb74'); box(x + 65, y + 11, 2, 3, '#a9d08a');
+  block(x + 50, y + 36, 46, 12, WOOD); block(x + 48, y + 33, 50, 3, CREAM);
+  box(LIFT - 1, 39, 16, 107, '#241722'); box(LIFT, 40, 14, 105, '#33232f'); box(LIFT + 6, 40, 1, 105, '#5d6a78');
+};
+const baked = document.createElement('canvas');
+baked.width = W; baked.height = H; c = baked.getContext('2d'); house(); c = screen;
+
+// ---------------------------------------------------------------- 5. THE ROBOTS: they go only where a job goes
+const robots = {};
+const allHome = () => { for (const id in ROOMS) robots[id] = { home: id, x: spot(id), y: floorY(ROOMS[id].floor), plan: [], moving: false, rides: false }; seen.clear(); lift.rider = null; };
+const seen = new Map();   // job id -> the room where its tray stands
+const lift = { y: floorY(1), rider: null };
+allHome();
+const plan = () => {
+  for (const j of state.jobs) {
+    if (!ROOMS[j.room]) continue;
+    const was = seen.get(j.id);
+    if (was && was !== j.room && !still.matches && !stale()) {
+      const holder = carried(j.id);   // one job, one tray: a job that moves again on the way only changes the address
+      if (holder) holder.plan.find((p) => p.carries === j.id).to = j.room;
+      else robots[was].plan.push({ to: j.room, carries: j.id }, { to: was });
+    }
+    seen.set(j.id, j.room);
+  }
+  for (const id of seen.keys()) if (!state.jobs.some((j) => j.id === id)) seen.delete(id);
+};
+const carried = (id) => Object.values(robots).find((r) => r.plan.some((p) => p.carries === id));
+const go = (r, dt) => {
+  r.moving = false;
+  const step = r.plan[0];
+  if (!step) return;
+  if (stale()) return;
+  const f = floorY(ROOMS[step.to].floor), end = spot(step.to) + (step.to === r.home ? 0 : ROOMS[step.to].side ? 14 : -14), v = 30 * dt;
+  const near = (from, to) => (Math.abs(to - from) <= v ? to : from + Math.sign(to - from) * v);
+  r.moving = true;
+  if (r.y !== f) {
+    if (lift.rider && lift.rider !== r) r.x = near(r.x, LIFT + (r.x < LIFT ? -14 : 18));   // one at a time: the others wait beside the door
+    else if (r.x !== LIFT + 1) { lift.rider = r; r.x = near(r.x, LIFT + 1); lift.y = near(lift.y, r.y); }
+    else if (!r.rides && lift.y !== r.y) lift.y = near(lift.y, r.y);
+    else { r.rides = true; r.y = lift.y = near(r.y, f); }
+  } else {
+    if (lift.rider === r) { lift.rider = null; r.rides = false; }
+    if (r.x !== end) r.x = near(r.x, end); else r.plan.shift();
+  }
+};
+
+// ---------------------------------------------------------------- 6. THE FRAME
+let k = 1, ox = 0, oy = 0;   // screen pixels for one art pixel, and where the art starts
+const fit = () => {
+  const d = devicePixelRatio || 1, r = cv.getBoundingClientRect();
+  cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d);
+  k = Math.max(1, Math.floor(Math.min(cv.width / 256, cv.height / 160)));   // whole numbers only: half a pixel blurs the art
+  ox = Math.round((cv.width - W * k) / 2); oy = cv.height - H * k;
+};
+const hour = Number(new URLSearchParams(location.search).get('hour') ?? NaN);
+const SKY = [[0, '#1d2145', '#44406e'], [5, '#2c2c5c', '#8a5a7c'], [7, '#6f9fb5', '#f6c48d'], [10, '#77b6c4', '#d8e6cf'], [17, '#6f9fb5', '#f3b27a'], [20, '#2f2d5e', '#a35f73'], [22, '#1d2145', '#44406e']];
+const draw = (now) => {
+  const t = still.matches ? 0 : now, h = Number.isFinite(hour) ? hour : new Date().getHours(), [, up, down] = SKY.findLast(([from]) => h >= from), night = h < 6 || h >= 20;
+  c.setTransform(1, 0, 0, 1, 0, 0); c.imageSmoothingEnabled = false;
+  c.setTransform(k, 0, 0, k, ox, oy);
+  const left = -Math.ceil(ox / k), wide = Math.ceil(cv.width / k) + 1, top = -Math.ceil(oy / k);
+  box(left, top, wide, GROUND - top, up);
+  for (let i = 0; i < 7; i++) box(left, GROUND - 14 * (7 - i), wide, 14 * (7 - i), down, 0.16);
+  if (night) for (let i = 0; i < 90; i++) { const sx = left + (i * 97) % wide, sy = top + (i * 53) % Math.max(1, GROUND - 60 - top); box(sx, sy, 1, 1, '#fff1d6', 0.35 + 0.5 * Math.abs(Math.sin(t / 1300 + i))); }
+  for (let i = 0; i < wide / 22 + 1; i++) { const g = Math.floor(left / 22) + i, high = 26 + ((g * 37) % 31 + 31) % 31; box(g * 22, GROUND - high, 23, high, night ? '#2b2850' : '#7f97a4', 0.75); if (night && g % 3 === 0) box(g * 22 + 8, GROUND - high + 7, 3, 4, '#ffd76a', 0.7); }
+  box(left, GROUND, wide, 6, '#8d7a80'); box(left, GROUND, wide, 1, '#c7b0ab'); box(left, GROUND + 6, wide, 60, '#3a2836');
+  c.drawImage(baked, 0, 0);
+  const wall = at('orders'), d = new Date(), m = d.getMinutes() / 60;
+  [[(h % 12 + m) / 12, 2], [m, 4]].forEach(([turn, long]) => { for (let i = 0; i <= long; i++) box(wall.x + 87 + Math.sin(turn * 2 * Math.PI) * i, wall.y + 16 - Math.cos(turn * 2 * Math.PI) * i, 1, 1, '#241722'); });
+  if (Math.abs(lift.y - floorY(0)) > 2) block(LIFT, floorY(0), 14, 2, WOOD);   // the shaft is closed while the lift is away, so a robot can cross it
+  block(LIFT + 1, lift.y - 20, 12, 20, STEEL); box(LIFT + 3, lift.y - 18, 8, 16, '#33232f');
+
+  for (const id in ROOMS) {
+    const { x, y } = at(id), s = statusOf(id), on = s !== 'asleep' && !stale();
+    if (id === 'oven' && on && s === 'working') { const f = Math.floor(t / 160) % 3; box(x + 14, y + 23, 26, 18, '#7a2c22'); for (let i = 0; i < 6; i++) box(x + 16 + i * 4, y + 36 - ((i + f) % 3) * 3, 3, 5 + ((i + f) % 3) * 3, i % 2 ? '#ffd76a' : '#f08a3c'); }
+    if (id === 'mixing' && on && s === 'working') box(x + 70 + (Math.floor(t / 180) % 4) * 3, y + 24, 2, 7, '#5d6a78');
+  }
+  for (const id in robots) {
+    const r = robots[id], s = statusOf(id), awake = r.plan.length || s !== 'asleep', tray = r.plan[0]?.carries;
+    const pose = !awake ? 'sleep' : r.moving && Math.floor(t / 150) % 2 ? 'step' : 'stand', bob = awake && !r.moving && s === 'working' && !stale() ? Math.floor(t / 320) % 2 : 0;
+    sprite(POSE[pose], r.x, r.y - 14 + bob * -1);
+    if (tray) loaf(r.x + 1, r.y - 21);
+  }
+  // a loaf stands in its room; one whose carrier is still busy with another waits where it was
+  const stands = {};
+  state.jobs.filter((j) => ROOMS[j.room]).forEach((j) => { const by = carried(j.id); if (by?.plan[0].carries === j.id) return; const id = by ? by.home : j.room, { x, y } = at(id), side = ROOMS[id].side, n = stands[id] = (stands[id] ?? -1) + 1; loaf(x + (side ? 16 : 78) + (n % 2) * 12, y + 41 - (n >> 1) * 7); });
+
+  // light means work: a room without work is dark, whatever the hour
+  for (const id in ROOMS) {
+    const { x, y } = at(id), s = statusOf(id), visited = Object.values(robots).some((r) => r.plan.length && r.x > x - 8 && r.x < x + 104 && Math.abs(r.y - y - 50) < 2);
+    if ((s === 'asleep' && !visited) || stale()) box(x, y, 104, 50, '#1d1838', 0.62);
+    else { for (let i = 0; i < 5; i++) box(x + 46 - i * 8, y + 6 + i * 8, 12 + i * 16, 8, '#ffe08a', 0.07); }
+    if (s === 'asleep' && !robots[id].plan.length) { const up2 = Math.floor(t / 700) % 3; [[13, 3], [17, 9]].forEach(([dx, dy], i) => { const zx = robots[id].x + dx - 2, zy = y + 34 - dy - up2 - i * 2, n = 3 + i; box(zx, zy, n, 1, '#fff1d6'); for (let q = 1; q < n - 1; q++) box(zx + n - 1 - q, zy + q, 1, 1, '#fff1d6'); box(zx, zy + n - 1, n, 1, '#fff1d6'); }); }
+    if ((s === 'waiting' || s === 'stuck') && !stale()) { const bx = spot(id) + 1, by = y + 12 + (Math.floor(t / 400) % 2); block(bx, by, 9, 11, s === 'stuck' ? ['#a3324b', '#e2604f', '#ff9c8c'] : ['#d9a23c', '#ffd76a', '#fff1b8']); box(bx + 4, by + 2, 1, 5, '#241722'); box(bx + 4, by + 8, 1, 1, '#241722'); }
+    if (picked === id) { box(x - 1, y - 1, 106, 1, '#fff1d6'); box(x - 1, y + 50, 106, 1, '#fff1d6'); box(x - 1, y, 1, 50, '#fff1d6'); box(x + 104, y, 1, 50, '#fff1d6'); }
+  }
+};
+cv.onclick = (e) => {
+  const r = cv.getBoundingClientRect(), d = cv.width / r.width, x = ((e.clientX - r.left) * d - ox) / k, y = ((e.clientY - r.top) * d - oy) / k;
+  picked = Object.keys(ROOMS).find((id) => { const a = at(id); return x >= a.x && x < a.x + 104 && y >= a.y && y < a.y + 50; }) ?? null;
+  tell();
+};
+new ResizeObserver(fit).observe(cv);
+
+let last = 0;
+const loop = (now) => {
+  const dt = Math.min(0.05, (now - last) / 1000);   // a tab that slept must not throw a robot through a wall
+  last = now;
+  plan();
+  for (const id in robots) go(robots[id], dt);
+  draw(now);
+  requestAnimationFrame(loop);
+};
+setInterval(read, SOURCE ? READ_EVERY : 500);
+fit(); await read(); requestAnimationFrame(loop);
+</script>
+</body>
+</html>
