@@ -61,7 +61,7 @@ Put the product's own site, its rivals and the app stores in `leave-out.csv`, ea
 python3 scripts/count_sites.py path/to/check
 ```
 
-It needs Python 3.9 or later and nothing else. For each tool and topic it lists the sites quoted in at least 20% of the answers, the ones left out and why, and the ones below the bar. A site quoted twice in one answer counts once.
+It needs Python 3.10 or later and nothing else. For each tool and topic it lists the sites quoted in at least 20% of the answers, the ones left out and why, and the ones below the bar. A site quoted twice in one answer counts once.
 
 Before going further, open the links behind the list:
 

@@ -12,7 +12,7 @@ npx skills add amrtawfik160/skills --skill ai-mentions
 
 Or copy this folder into your agent's skills folder, for example `~/.claude/skills/ai-mentions`.
 
-The counting script needs Python 3.9 or later and no packages.
+The counting script needs Python 3.10 or later and no packages.
 
 ## Use
 
