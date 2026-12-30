@@ -6,6 +6,7 @@ Agent skills for Claude Code, Codex, Cursor and other agents that read the [Agen
 
 | Skill | What it does | Install |
 | --- | --- | --- |
+| [ai-mentions](skills/ai-mentions) | Finds the sites AI apps quote for your buyers' questions and drafts honest requests to them. | `npx skills add amrtawfik160/skills --skill ai-mentions` |
 | [changelog-writer](skills/changelog-writer) | Writes user-facing changelogs and release notes, one dated entry per release. | `npx skills add amrtawfik160/skills --skill changelog-writer` |
 | [codebase-steward](skills/codebase-steward) | Improves code safely and turns repeated agent mistakes into checks. | `npx skills add amrtawfik160/skills --skill codebase-steward` |
 | [qa-testing](skills/qa-testing) | Hands-on product QA run as a real user, with screenshots and recordings as evidence. | `npx skills add amrtawfik160/skills --skill qa-testing` |

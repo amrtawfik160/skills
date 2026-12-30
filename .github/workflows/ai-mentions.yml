@@ -1,0 +1,29 @@
+name: AI mentions checks
+on:
+  push:
+    paths:
+      - "skills/ai-mentions/**"
+      - ".github/workflows/ai-mentions.yml"
+  pull_request:
+    paths:
+      - "skills/ai-mentions/**"
+      - ".github/workflows/ai-mentions.yml"
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ["3.10", "3.14"]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: skills/ai-mentions
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m unittest discover -s tests
